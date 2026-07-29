@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chauhan Pruthviraj | IT Teacher & Network Cloud Engineer</title>
+  <meta name="description" content="Professional portfolio of Chauhan Pruthviraj, IT Teacher and Network & Cloud Engineer Trainer." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #050816;
+      --bg-soft: #0b1025;
+      --card: rgba(255, 255, 255, 0.075);
+      --card-border: rgba(0, 229, 255, 0.22);
+      --text: #eef7ff;
+      --muted: #aeb9d4;
+      --cyan: #00e5ff;
+      --blue: #5b7cfa;
+      --purple: #9b5cff;
+      --success: #70ffcb;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    body {
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.18), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(155, 92, 255, 0.19), transparent 28%),
+        radial-gradient(circle at 55% 80%, rgba(91, 124, 250, 0.13), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 82%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 50%;
+      top: 12%;
+      right: -150px;
+      box-shadow: inset 0 0 80px rgba(0, 229, 255, 0.05), 0 0 90px rgba(0, 229, 255, 0.08);
+      pointer-events: none;
+      z-index: -1;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(40px) rotate(18deg); }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 34px));
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 8, 22, 0.76);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+      color: #041018;
+      font-weight: 900;
+      box-shadow: 0 0 35px rgba(0, 229, 255, 0.42);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 76px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 42px;
+      padding: 72px 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(0, 229, 255, 0.32), transparent 18%),
+        radial-gradient(circle at 82% 24%, rgba(155, 92, 255, 0.28), transparent 16%),
+        radial-gradient(circle at 50% 88%, rgba(91, 124, 250, 0.20), transparent 28%),
+        radial-gradient(circle at 52% 52%, rgba(0, 229, 255, 0.08), transparent 24%);
+      pointer-events: none;
+      opacity: 1;
+      z-index: -1;
+      filter: blur(12px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: 50%;
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.14), transparent 58%);
+      transform: translateY(-50%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(32px);
+      box-shadow: 0 0 120px rgba(0, 229, 255, 0.18);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.065);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 16px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 0.96;
+      letter-spacing: -2.5px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, var(--cyan), #9cc7ff, var(--purple));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title {
+      color: var(--cyan);
+      font-size: clamp(18px, 2.1vw, 26px);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-weight: 800;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #041018;
+      box-shadow: 0 12px 38px rgba(0, 229, 255, 0.28);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 44px rgba(0, 229, 255, 0.2);
+    }
+
+    .hud-card {
+      position: relative;
+      padding: 28px;
+      min-height: 460px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.045));
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+    }
+
+    .hud-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 180deg, transparent, rgba(0,229,255,0.45), transparent, rgba(155,92,255,0.35), transparent);
+      opacity: 0.35;
+      animation: spin 8s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hud-screen {
+      height: 100%;
+      min-height: 404px;
+      border-radius: 22px;
+      padding: 24px;
+      background: rgba(3, 8, 25, 0.82);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .status-tag {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .radar {
+      width: min(290px, 72vw);
+      height: min(290px, 72vw);
+      border-radius: 50%;
+      margin: 16px auto 24px;
+      border: 1px solid rgba(0, 229, 255, 0.34);
+      position: relative;
+      background:
+        radial-gradient(circle, transparent 0 25%, rgba(0,229,255,0.045) 26% 27%, transparent 28% 50%, rgba(0,229,255,0.04) 51% 52%, transparent 53%),
+        linear-gradient(90deg, transparent 49.5%, rgba(0,229,255,0.28) 50%, transparent 50.5%),
+        linear-gradient(transparent 49.5%, rgba(0,229,255,0.28) 50%, transparent 50.5%);
+      box-shadow: inset 0 0 60px rgba(0, 229, 255, 0.08), 0 0 60px rgba(0, 229, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .radar::before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 0 50%;
+      background: linear-gradient(45deg, rgba(0,229,255,0.65), transparent 58%);
+      transform-origin: 0 0;
+      animation: radar 3.5s linear infinite;
+    }
+
+    .radar::after {
+      content: "PC + Network + Cloud";
+      position: absolute;
+      inset: 50%;
+      width: 150px;
+      height: 150px;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--cyan);
+      font-weight: 900;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      background: rgba(0, 229, 255, 0.06);
+      font-size: 14px;
+      padding: 18px;
+    }
+
+    @keyframes radar {
+      to { transform: rotate(360deg); }
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-stat {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--cyan);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+      transition: 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-border);
+      box-shadow: 0 22px 60px rgba(0, 229, 255, 0.13);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(0, 229, 255, 0.10);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      margin-bottom: 18px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.68;
+      font-size: 15px;
+    }
+
+    .about-card {
+      min-height: 100%;
+    }
+
+    .about-points {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .about-points li::before {
+      content: "✦";
+      color: var(--cyan);
+      margin-right: 10px;
+    }
+
+    .skill-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .skill-card span:first-child {
+      font-size: 22px;
+    }
+
+    .skill-card span:last-child {
+      font-weight: 800;
+    }
+
+    .project-card {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.07);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-card .btn {
+      margin-top: auto;
+      width: fit-content;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 22px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .timeline-date {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 8px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-link {
+      padding: 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      transition: 0.25s ease;
+      font-weight: 700;
+    }
+
+    .contact-link:hover {
+      color: var(--cyan);
+      transform: translateX(4px);
+      border-color: var(--card-border);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(3, 8, 25, 0.66);
+      color: var(--text);
+      outline: none;
+      font: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(0,229,255,0.08);
+    }
+
+    textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      display: none;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(112, 255, 203, 0.10);
+      border: 1px solid rgba(112, 255, 203, 0.24);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .contact-wrap,
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hud-card {
+        min-height: auto;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-subtitle {
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 17px;
+        right: 17px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(5, 8, 22, 0.94);
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 13px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 66px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo" aria-label="Go to home">
+        <span class="logo-mark">P</span>
+        <span>Pruthviraj</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="container hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow"><span class="pulse"></span> System online • Portfolio active</div>
+        <h1>Chauhan <span class="gradient-text">Pruthviraj</span></h1>
+        <div class="hero-title">IT Teacher | Network & Cloud Engineer Trainer</div>
+        <p>
+          I teach IT, computer hardware, networking, cyber security, CCNA, AWS Cloud, and Cisco Packet Tracer practicals with simple real-life examples and practical-based learning.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects →</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          <a class="btn btn-ghost" href="https://github.com/pruthviraj1322" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/pruthviraj-chauhan-275937330/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hud-card reveal">
+        <div class="hud-screen">
+          <div class="status-row">
+            <span>JARVIS Inspired Interface</span>
+            <span class="status-tag">TRAINER MODE</span>
+          </div>
+          <div class="radar" aria-label="Futuristic radar animation"></div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>IT</strong><span>Teaching</span></div>
+            <div class="mini-stat"><strong>AWS</strong><span>Cloud</span></div>
+            <div class="mini-stat"><strong>CCNA</strong><span>Network</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">About Me</div>
+          <h2>Practical teaching with simple explanations.</h2>
+        </div>
+        <p class="section-subtitle">
+          I focus on making technical concepts easy for beginners by using diagrams, labs, classroom examples, and real-life situations.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card about-card reveal">
+          <div class="card-icon">👨‍🏫</div>
+          <h3>Who I Am</h3>
+          <p>
+            I am an IT Teacher and Network & Cloud Engineer Trainer from India. I teach students computer fundamentals, hardware, networking, cyber security, CompTIA A+, CompTIA N+, CCNA, AWS Cloud, and Cisco Packet Tracer practicals.
+          </p>
+        </div>
+        <div class="card about-card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Teaching Style</h3>
+          <ul class="about-points">
+            <li>Beginner-friendly explanations</li>
+            <li>Practical lab-based learning</li>
+            <li>Real-life non-technical examples</li>
+            <li>Networking and cloud focused training</li>
+            <li>Confidence-building classroom approach</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Skills</div>
+          <h2>Core technical areas.</h2>
+        </div>
+        <p class="section-subtitle">A focused skill set for IT teaching, networking labs, hardware practicals, and cloud fundamentals.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card skill-card reveal"><span>🖥️</span><span>Computer Hardware</span></div>
+        <div class="card skill-card reveal"><span>🛠️</span><span>Windows Troubleshooting</span></div>
+        <div class="card skill-card reveal"><span>🌐</span><span>Networking</span></div>
+        <div class="card skill-card reveal"><span>💻</span><span>CompTIA A+</span></div>
+        <div class="card skill-card reveal"><span>📡</span><span>CompTIA N+</span></div>
+        <div class="card skill-card reveal"><span>🔀</span><span>CCNA</span></div>
+        <div class="card skill-card reveal"><span>☁️</span><span>AWS Cloud</span></div>
+        <div class="card skill-card reveal"><span>🛡️</span><span>Cyber Security Basics</span></div>
+        <div class="card skill-card reveal"><span>🧪</span><span>Cisco Packet Tracer</span></div>
+        <div class="card skill-card reveal"><span>🐧</span><span>Linux Basics</span></div>
+        <div class="card skill-card reveal"><span>🎯</span><span>Teaching & Training</span></div>
+        <div class="card skill-card reveal"><span>📘</span><span>Practical Lab Design</span></div>
+      </div>
+    </section>
+
+    <section id="projects" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Projects</div>
+          <h2>Practical lab projects.</h2>
+        </div>
+        <p class="section-subtitle">Projects designed around real classroom learning and hands-on practice.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card project-card reveal">
+          <div class="card-icon">☁️</div>
+          <h3>AWS EC2 Server Setup</h3>
+          <p>Launched and configured EC2 instances, key pairs, security groups, and server access.</p>
+          <div class="tags"><span class="tag">AWS EC2</span><span class="tag">Linux</span><span class="tag">Security Group</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="card-icon">🪣</div>
+          <h3>AWS S3 Static Website Hosting</h3>
+          <p>Hosted a static website using Amazon S3 with bucket configuration and public access settings.</p>
+          <div class="tags"><span class="tag">AWS S3</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="card-icon">🔌</div>
+          <h3>VLAN & DHCP Packet Tracer Lab</h3>
+          <p>Designed Cisco Packet Tracer labs using VLANs and DHCP for automatic IP addressing.</p>
+          <div class="tags"><span class="tag">VLAN</span><span class="tag">DHCP</span><span class="tag">Switching</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="card-icon">🛣️</div>
+          <h3>Static & Dynamic Routing Lab</h3>
+          <p>Configured routing between multiple networks using static routing and dynamic routing protocols.</p>
+          <div class="tags"><span class="tag">Static Route</span><span class="tag">RIP</span><span class="tag">EIGRP</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="card-icon">🔐</div>
+          <h3>Cyber Security Awareness Class</h3>
+          <p>Created beginner-friendly cybersecurity awareness content for students.</p>
+          <div class="tags"><span class="tag">Phishing</span><span class="tag">CIA Triad</span><span class="tag">Awareness</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="card-icon">🧰</div>
+          <h3>Computer Hardware Practical Lab</h3>
+          <p>Taught PC components, assembling basics, storage devices, memory, motherboard, and troubleshooting.</p>
+          <div class="tags"><span class="tag">RAM</span><span class="tag">SSD</span><span class="tag">Motherboard</span></div>
+          <a class="btn btn-ghost" href="#contact">Discuss Project</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Experience</div>
+          <h2>Teaching focused on confidence.</h2>
+        </div>
+        <p class="section-subtitle">My goal is to help students understand concepts practically, not just memorize definitions.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-date">Current Focus</div>
+          <div>
+            <h3>IT Teacher & Network Cloud Engineer Trainer</h3>
+            <p>I teach IT students with a practical-based approach using simple language, diagrams, classroom examples, and real-life situations.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Training Areas</div>
+          <div>
+            <h3>Hardware, Networking, Cloud & Security</h3>
+            <p>Training includes computer hardware, troubleshooting, CompTIA A+, CompTIA N+, CCNA, AWS Cloud, cyber security basics, and Cisco Packet Tracer labs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Courses</div>
+          <h2>Learning & certification areas.</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card reveal"><div class="card-icon">📄</div><h3>CCC</h3><p>Computer fundamentals and basic IT skills.</p></div>
+        <div class="card reveal"><div class="card-icon">🛡️</div><h3>SCSU</h3><p>Cyber security essentials and awareness concepts.</p></div>
+        <div class="card reveal"><div class="card-icon">💻</div><h3>CompTIA A+</h3><p>Hardware, operating systems, and troubleshooting.</p></div>
+        <div class="card reveal"><div class="card-icon">📡</div><h3>CompTIA N+</h3><p>Networking fundamentals and concepts.</p></div>
+        <div class="card reveal"><div class="card-icon">🔀</div><h3>CCNA</h3><p>Routing, switching, VLANs, DHCP, and labs.</p></div>
+        <div class="card reveal"><div class="card-icon">☁️</div><h3>AWS Cloud</h3><p>EC2, S3, IAM, VPC, and cloud basics.</p></div>
+        <div class="card reveal"><div class="card-icon">🧰</div><h3>Hardware & Networking</h3><p>Computer assembly, maintenance, and network setup.</p></div>
+        <div class="card reveal"><div class="card-icon">🐧</div><h3>Linux Basics</h3><p>Basic Linux commands and system understanding.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2>Let’s connect professionally.</h2>
+        </div>
+        <p class="section-subtitle">Use email, GitHub, or LinkedIn to connect. No phone number is displayed on this portfolio.</p>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="card reveal">
+          <div class="card-icon">📬</div>
+          <h3>Direct Links</h3>
+          <p>For teaching, project, or professional communication, you can reach me here.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:pruthviraj1322chauhan@gmail.com"><span>Email</span><span>↗</span></a>
+            <a class="contact-link" href="https://github.com/pruthviraj1322" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/pruthviraj-chauhan-275937330/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="toast" id="toast">Message ready! Your email app will open now.</div>
+          <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required />
+            <input type="email" id="email" placeholder="Your Email" required />
+            <input type="text" id="subject" placeholder="Subject" required />
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn btn-primary">Send Message →</button>
+            <p class="form-note">This simple portfolio uses your email app for sending messages, so it works without backend setup.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Chauhan Pruthviraj • IT Teacher | Network & Cloud Engineer Trainer</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const subject = encodeURIComponent(document.getElementById('subject').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+
+      const body = `Name: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
+      const mailto = `mailto:pruthviraj1322chauhan@gmail.com?subject=${subject}&body=${body}`;
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        window.location.href = mailto;
+        this.reset();
+      }, 650);
+    });
+  </script>
+</body>
+</html>
