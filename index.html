@@ -729,26 +729,739 @@
         padding: 66px 0;
       }
     }
+
+    /* ===== Tech Genius Interactive Additions ===== */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links a.active-link {
+      color: var(--cyan);
+      position: relative;
+    }
+
+    .nav-links a.active-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cmd-trigger:hover {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--cyan);
+    }
+
+    .kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    .hud-modes {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hud-mode-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .hud-mode-btn.active {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+    }
+
+    .hud-telemetry {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-telemetry span strong {
+      color: var(--success);
+    }
+
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .impact-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+    }
+
+    .impact-box strong {
+      display: block;
+      font-size: 26px;
+      color: var(--cyan);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .impact-box span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Interactive Terminal */
+    .terminal-shell {
+      border-radius: 22px;
+      background: rgba(3, 7, 20, 0.92);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .term-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .term-dot.red { background: #ff5f56; }
+    .term-dot.yellow { background: #ffbd2e; }
+    .term-dot.green { background: #27c93f; }
+
+    .term-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .term-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .term-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .term-chip:hover {
+      background: rgba(0, 229, 255, 0.2);
+    }
+
+    .terminal-body {
+      padding: 18px;
+      height: 330px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #d7e7ff;
+    }
+
+    .term-line {
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-prompt {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .term-accent {
+      color: var(--cyan);
+    }
+
+    .term-muted {
+      color: var(--muted);
+    }
+
+    .term-err {
+      color: #ff7b89;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .terminal-input-row input {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .terminal-input-row input:focus {
+      box-shadow: none;
+    }
+
+    /* Network & Cloud Topology */
+    .topo-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .topo-canvas-card {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(3, 8, 25, 0.85);
+      border: 1px solid var(--card-border);
+      overflow-x: auto;
+    }
+
+    .topo-svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+
+    .topo-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .topo-node rect {
+      fill: rgba(11, 16, 37, 0.95);
+      stroke: rgba(0, 229, 255, 0.35);
+      stroke-width: 1.5;
+      transition: 0.2s ease;
+    }
+
+    .topo-node.active rect,
+    .topo-node:hover rect {
+      stroke: #00e5ff;
+      fill: rgba(0, 229, 255, 0.14);
+      filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.35));
+    }
+
+    .topo-wire {
+      stroke: rgba(0, 229, 255, 0.3);
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+      animation: wireFlow 1.4s linear infinite;
+    }
+
+    @keyframes wireFlow {
+      to { stroke-dashoffset: -24; }
+    }
+
+    .topo-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topo-spec-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .topo-spec-list li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* Tech Teacher Lab Tools (Subnetting + Packet Simulator) */
+    .lab-tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .subnet-form-row {
+      display: flex;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .subnet-results {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .subnet-cell {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(3, 8, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .subnet-cell small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .subnet-cell code {
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .packet-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .packet-step-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s ease;
+    }
+
+    .packet-step-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cyan);
+    }
+
+    .packet-detail-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(3, 8, 25, 0.75);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+    }
+
+    .packet-headers {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(0, 229, 255, 0.05);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--success);
+      line-height: 1.6;
+    }
+
+    /* Command Palette Modal */
+    .cmd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 5, 14, 0.76);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+
+    .cmd-overlay.open {
+      display: flex;
+    }
+
+    .cmd-modal {
+      width: min(560px, calc(100% - 28px));
+      border-radius: 20px;
+      background: #0b1025;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    .cmd-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cmd-search-row input {
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+      box-shadow: none;
+    }
+
+    .cmd-search-row input:focus {
+      box-shadow: none;
+    }
+
+    .cmd-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .cmd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan);
+    }
+
+    .cmd-item small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .topo-layout,
+      .lab-tools-grid,
+      .impact-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .packet-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .subnet-results {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      body::before, body::after, .navbar, .hud-card, #terminal, #topology, #lab-tools, .hero-actions, form, .cmd-overlay {
+        display: none !important;
+      }
+      .card, .timeline-item {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        color: #111 !important;
+        box-shadow: none !important;
+      }
+      .card p, .card li, .section-subtitle, .hero p {
+        color: #333 !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Featured Certificate Showcase & Lightbox */
+    .cert-showcase {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .cert-thumb-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: #030819;
+      cursor: pointer;
+    }
+
+    .cert-thumb-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .cert-thumb-wrap:hover img {
+      transform: scale(1.02);
+    }
+
+    .cert-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(112, 255, 203, 0.1);
+      border: 1px solid rgba(112, 255, 203, 0.25);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cert-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .cert-meta-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cert-meta-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-meta-item strong {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .cert-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(2, 5, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cert-modal-overlay.open {
+      display: flex;
+    }
+
+    .cert-modal-box {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background: #0b1025;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+    }
+
+    .cert-modal-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .cert-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .cert-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nav-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+    }
+
+    .hero-profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .hero-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .about-profile-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .about-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#home" class="logo" aria-label="Go to home">
-        <span class="logo-mark">P</span>
+        <img class="nav-avatar" src="/assets/images/profile.jpg" alt="Chauhan Pruthviraj" />
         <span>Pruthviraj</span>
       </a>
-
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 
       <div class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#topology">Topology</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#lab-tools">Lab Tools</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <button class="cmd-trigger" id="cmdOpenBtn" type="button" aria-label="Open quick command palette">
+          <span>Quick Menu</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </nav>
@@ -756,17 +1469,28 @@
   <main>
     <header class="container hero" id="home">
       <div class="reveal">
-        <div class="eyebrow"><span class="pulse"></span> System online • Portfolio active</div>
+        <div class="hero-profile-row">
+          <img class="hero-avatar" src="/assets/images/profile.jpg" alt="Chauhan Pruthviraj - IT Teacher & Network Cloud Engineer Trainer" />
+          <div class="eyebrow" style="margin-bottom:0;"><span class="pulse"></span> System online • Portfolio active</div>
+        </div>
         <h1>Chauhan <span class="gradient-text">Pruthviraj</span></h1>
         <div class="hero-title">IT Teacher | Network & Cloud Engineer Trainer</div>
         <p>
           I teach IT, computer hardware, networking, cyber security, CCNA, AWS Cloud, and Cisco Packet Tracer practicals with simple real-life examples and practical-based learning.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View Projects →</a>
-          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          <a class="btn btn-primary" href="#terminal">Launch Terminal →</a>
+          <button class="btn btn-ghost" id="copyEmailHero" type="button">Copy Email</button>
+          <button class="btn btn-ghost" id="printResumeBtn" type="button">Save / Print CV</button>
           <a class="btn btn-ghost" href="https://github.com/pruthviraj1322" target="_blank" rel="noreferrer">GitHub</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/pruthviraj-chauhan-275937330/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+
+        <div class="impact-strip" aria-label="Portfolio overview metrics">
+          <div class="impact-box"><strong>13</strong><span>Core Tech Domains</span></div>
+          <div class="impact-box"><strong>6</strong><span>Hands-On Lab Builds</span></div>
+          <div class="impact-box"><strong>8</strong><span>Certification Tracks</span></div>
+          <div class="impact-box"><strong>100%</strong><span>Practical Focus</span></div>
         </div>
       </div>
 
@@ -774,13 +1498,26 @@
         <div class="hud-screen">
           <div class="status-row">
             <span>JARVIS Inspired Interface</span>
-            <span class="status-tag">TRAINER MODE</span>
+            <span class="status-tag" id="hudStatusTag">TRAINER MODE</span>
           </div>
+
+          <div class="hud-modes" role="tablist" aria-label="HUD Mode Switcher">
+            <button class="hud-mode-btn active" type="button" data-hud-mode="trainer" role="tab" aria-selected="true">TRAINER</button>
+            <button class="hud-mode-btn" type="button" data-hud-mode="cloud" role="tab" aria-selected="false">CLOUD OPS</button>
+            <button class="hud-mode-btn" type="button" data-hud-mode="security" role="tab" aria-selected="false">NETSEC</button>
+          </div>
+
           <div class="radar" aria-label="Futuristic radar animation"></div>
-          <div class="mini-stats">
+
+          <div class="mini-stats" id="hudStats">
             <div class="mini-stat"><strong>IT</strong><span>Teaching</span></div>
             <div class="mini-stat"><strong>AWS</strong><span>Cloud</span></div>
             <div class="mini-stat"><strong>CCNA</strong><span>Network</span></div>
+          </div>
+
+          <div class="hud-telemetry" id="hudTelemetry">
+            <span>FOCUS: <strong>Labs & Real-Life Analogies</strong></span>
+            <span>STATUS: <strong>ACTIVE</strong></span>
           </div>
         </div>
       </div>
@@ -799,8 +1536,10 @@
 
       <div class="grid grid-2">
         <div class="card about-card reveal">
-          <div class="card-icon">👨‍🏫</div>
-          <h3>Who I Am</h3>
+          <div class="about-profile-head">
+            <img class="about-avatar" src="/assets/images/profile.jpg" alt="Chauhan Pruthviraj" />
+            <h3 style="margin-bottom:0;">Who I Am</h3>
+          </div>
           <p>
             I am an IT Teacher and Network & Cloud Engineer Trainer from India. I teach students computer fundamentals, hardware, networking, cyber security, CompTIA A+, CompTIA N+, CCNA, AWS Cloud, and Cisco Packet Tracer practicals.
           </p>
@@ -815,6 +1554,164 @@
             <li>Networking and cloud focused training</li>
             <li>Confidence-building classroom approach</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="topology" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Architecture Map</div>
+          <h2>Interactive Network &amp; Cloud Topology.</h2>
+        </div>
+        <p class="section-subtitle">Click any node in the live packet-flow path to inspect protocols, security controls, and what students build in labs.</p>
+      </div>
+
+      <div class="topo-layout reveal">
+        <div class="topo-canvas-card">
+          <svg class="topo-svg" viewBox="0 0 760 260" role="img" aria-label="Interactive network and AWS cloud topology diagram">
+            <line class="topo-wire" x1="115" y1="130" x2="225" y2="130" />
+            <line class="topo-wire" x1="295" y1="130" x2="395" y2="130" />
+            <line class="topo-wire" x1="465" y1="130" x2="565" y2="130" />
+            <line class="topo-wire" x1="635" y1="130" x2="670" y2="78" />
+            <line class="topo-wire" x1="635" y1="130" x2="670" y2="182" />
+
+            <g class="topo-node active" data-node="pc" tabindex="0" role="button" aria-label="Student Workstation Node">
+              <rect x="20" y="92" width="100" height="76" rx="14" />
+              <text x="70" y="123" text-anchor="middle" fill="#eef7ff" font-size="13" font-weight="800">Client PC</text>
+              <text x="70" y="144" text-anchor="middle" fill="#00e5ff" font-size="11">DHCP / ARP</text>
+            </g>
+
+            <g class="topo-node" data-node="switch" tabindex="0" role="button" aria-label="L2 Switch Node">
+              <rect x="195" y="92" width="105" height="76" rx="14" />
+              <text x="247" y="123" text-anchor="middle" fill="#eef7ff" font-size="13" font-weight="800">L2 Switch</text>
+              <text x="247" y="144" text-anchor="middle" fill="#00e5ff" font-size="11">VLAN 10 / 20</text>
+            </g>
+
+            <g class="topo-node" data-node="router" tabindex="0" role="button" aria-label="Core Router Node">
+              <rect x="370" y="92" width="105" height="76" rx="14" />
+              <text x="422" y="123" text-anchor="middle" fill="#eef7ff" font-size="13" font-weight="800">Core Router</text>
+              <text x="422" y="144" text-anchor="middle" fill="#00e5ff" font-size="11">NAT / EIGRP</text>
+            </g>
+
+            <g class="topo-node" data-node="firewall" tabindex="0" role="button" aria-label="Security Firewall Node">
+              <rect x="540" y="92" width="100" height="76" rx="14" />
+              <text x="590" y="123" text-anchor="middle" fill="#eef7ff" font-size="13" font-weight="800">Firewall</text>
+              <text x="590" y="144" text-anchor="middle" fill="#70ffcb" font-size="11">ACL / SecGrp</text>
+            </g>
+
+            <g class="topo-node" data-node="ec2" tabindex="0" role="button" aria-label="AWS EC2 Node">
+              <rect x="665" y="34" width="82" height="68" rx="14" />
+              <text x="706" y="64" text-anchor="middle" fill="#eef7ff" font-size="12.5" font-weight="800">AWS EC2</text>
+              <text x="706" y="83" text-anchor="middle" fill="#9b5cff" font-size="10.5">Linux / SSH</text>
+            </g>
+
+            <g class="topo-node" data-node="s3" tabindex="0" role="button" aria-label="AWS S3 Node">
+              <rect x="665" y="156" width="82" height="68" rx="14" />
+              <text x="706" y="186" text-anchor="middle" fill="#eef7ff" font-size="12.5" font-weight="800">AWS S3</text>
+              <text x="706" y="205" text-anchor="middle" fill="#9b5cff" font-size="10.5">Static Host</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="card topo-inspector" id="topoInspector">
+          <div class="section-kicker" id="topoLayerTag">LAYER 1-2 • ENDPOINT</div>
+          <h3 id="topoTitle">Client PC (Workstation)</h3>
+          <p id="topoDesc">Students learn how a workstation requests an IP via DHCP, resolves MAC addresses via ARP, and initiates encrypted sessions.</p>
+          <ul class="topo-spec-list" id="topoSpecs">
+            <li><strong>Protocols:</strong> DHCP, ARP, DNS, ICMP</li>
+            <li><strong>Practical:</strong> ipconfig /all, ping, tracert</li>
+            <li><strong>Course:</strong> CompTIA A+ &amp; N+</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="terminal" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Interactive CLI</div>
+          <h2>Live Engineer Terminal.</h2>
+        </div>
+        <p class="section-subtitle">Type commands like <code class="term-accent">help</code>, <code class="term-accent">whoami</code>, <code class="term-accent">subnet 192.168.10.25/26</code>, or click a shortcut below.</p>
+      </div>
+
+      <div class="terminal-shell reveal">
+        <div class="terminal-bar">
+          <div class="term-dots" aria-hidden="true">
+            <span class="term-dot red"></span>
+            <span class="term-dot yellow"></span>
+            <span class="term-dot green"></span>
+            <span class="term-title">pruthviraj@cloud-lab:~</span>
+          </div>
+          <div class="term-chips">
+            <button class="term-chip" type="button" data-cmd="help">help</button>
+            <button class="term-chip" type="button" data-cmd="whoami">whoami</button>
+            <button class="term-chip" type="button" data-cmd="skills">skills</button>
+            <button class="term-chip" type="button" data-cmd="labs">labs</button>
+            <button class="term-chip" type="button" data-cmd="subnet 192.168.1.50/26">subnet 192.168.1.50/26</button>
+            <button class="term-chip" type="button" data-cmd="ping aws">ping aws</button>
+            <button class="term-chip" type="button" data-cmd="clear">clear</button>
+          </div>
+        </div>
+
+        <div class="terminal-body" id="terminalOutput" aria-live="polite"></div>
+
+        <form class="terminal-input-row" id="terminalForm">
+          <span class="term-prompt">pruthviraj@lab:~$</span>
+          <input type="text" id="terminalInput" placeholder="Type a command (e.g. help, whoami, subnet 10.0.0.5/24)..." autocomplete="off" spellcheck="false" />
+        </form>
+      </div>
+    </section>
+
+    <section id="lab-tools" class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Tech Teacher Sandbox</div>
+          <h2>Live Networking Lab Tools.</h2>
+        </div>
+        <p class="section-subtitle">Real classroom utilities I use to explain IPv4 subnetting and packet travel step by step.</p>
+      </div>
+
+      <div class="lab-tools-grid">
+        <div class="card reveal">
+          <div class="card-icon">🧮</div>
+          <h3>IPv4 CIDR Subnet Calculator</h3>
+          <p>Enter any IPv4 address with CIDR prefix (e.g. <code>192.168.10.25/26</code>) to compute real network boundaries.</p>
+          <div class="subnet-form-row">
+            <input type="text" id="subnetInput" value="192.168.10.25/26" aria-label="IPv4 address and CIDR prefix" />
+            <button class="btn btn-primary" id="calcSubnetBtn" type="button">Calculate</button>
+          </div>
+          <div id="subnetError" class="term-err" style="font-size:13px; display:none;"></div>
+          <div class="subnet-results" id="subnetResults">
+            <div class="subnet-cell"><small>Network ID</small><code id="resNetwork">-</code></div>
+            <div class="subnet-cell"><small>Broadcast IP</small><code id="resBroadcast">-</code></div>
+            <div class="subnet-cell"><small>Subnet Mask</small><code id="resMask">-</code></div>
+            <div class="subnet-cell"><small>Wildcard Mask</small><code id="resWildcard">-</code></div>
+            <div class="subnet-cell"><small>Usable Range</small><code id="resRange">-</code></div>
+            <div class="subnet-cell"><small>Usable Hosts</small><code id="resHosts">-</code></div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon">📦</div>
+          <h3>How a Packet Travels (Live Hop Inspector)</h3>
+          <p>Step through each stage of a real web request from a student PC to an AWS EC2 server.</p>
+          <div class="packet-steps" role="tablist" aria-label="Packet travel hops">
+            <button class="packet-step-btn active" type="button" data-hop="0">1. DNS/ARP</button>
+            <button class="packet-step-btn" type="button" data-hop="1">2. Switch</button>
+            <button class="packet-step-btn" type="button" data-hop="2">3. Router</button>
+            <button class="packet-step-btn" type="button" data-hop="3">4. Firewall</button>
+            <button class="packet-step-btn" type="button" data-hop="4">5. AWS EC2</button>
+          </div>
+          <div class="packet-detail-box">
+            <strong id="hopTitle" style="color: var(--cyan);">Hop 1: Client PC (DNS &amp; ARP Lookup)</strong>
+            <p id="hopDesc" style="margin-top:6px;">PC resolves the domain via DNS and uses ARP to find the default gateway's MAC address.</p>
+            <div class="packet-headers" id="hopHeaders">
+              Src IP: 192.168.10.25 | Dst IP: 54.162.10.8<br>
+              Src MAC: AA:BB:CC:11:22:01 | Dst MAC: 00:1A:2B:3C:4D:FE | TTL: 64
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -836,6 +1733,7 @@
         <div class="card skill-card reveal"><span>📡</span><span>CompTIA N+</span></div>
         <div class="card skill-card reveal"><span>🔀</span><span>CCNA</span></div>
         <div class="card skill-card reveal"><span>☁️</span><span>AWS Cloud</span></div>
+        <div class="card skill-card reveal"><span>🚀</span><span>AWS DevOps</span></div>
         <div class="card skill-card reveal"><span>🛡️</span><span>Cyber Security Basics</span></div>
         <div class="card skill-card reveal"><span>🧪</span><span>Cisco Packet Tracer</span></div>
         <div class="card skill-card reveal"><span>🐧</span><span>Linux Basics</span></div>
@@ -934,8 +1832,29 @@
     <section id="certificates" class="container">
       <div class="section-head reveal">
         <div>
-          <div class="section-kicker">Courses</div>
-          <h2>Learning & certification areas.</h2>
+          <div class="section-kicker">Certificates &amp; Courses</div>
+          <h2>Verified credentials &amp; learning areas.</h2>
+        </div>
+      </div>
+
+      <div class="card cert-showcase reveal">
+        <div class="cert-thumb-wrap" id="certThumbBtn" role="button" tabindex="0" aria-label="View Star Cloud Computing certificate in full size">
+          <img src="/assets/certificates/star-cloud-computing.jpg" alt="Star Certified Professional - Star Cloud Computing Certificate for Chauhan Pruthviraj Baldev Bhai" loading="lazy" />
+        </div>
+        <div>
+          <div class="cert-badge-pill">✓ VERIFIED PROFESSIONAL CREDENTIAL</div>
+          <h3>Star Certified Professional — Star Cloud Computing</h3>
+          <p style="margin-top: 8px;">
+            Awarded to <strong>Chauhan Pruthviraj Baldev Bhai</strong> upon successfully completing all requirements and examination conducted by Star Certification.
+          </p>
+          <div class="cert-meta-grid">
+            <div class="cert-meta-item"><small>Issuing Body</small><strong>Star Certification</strong></div>
+            <div class="cert-meta-item"><small>Validity</small><strong>24-09-2026 to 24-09-2029</strong></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-primary" id="viewCertBtn" type="button">View Full Certificate</button>
+            <a class="btn btn-ghost" href="http://www.starcertification.org/VerificationProfessional" target="_blank" rel="noreferrer">Verify Online ↗</a>
+          </div>
         </div>
       </div>
 
@@ -966,7 +1885,8 @@
           <h3>Direct Links</h3>
           <p>For teaching, project, or professional communication, you can reach me here.</p>
           <div class="contact-links">
-            <a class="contact-link" href="mailto:pruthviraj1322chauhan@gmail.com"><span>Email</span><span>↗</span></a>
+            <a class="contact-link" href="mailto:pruthviraj1322chauhan@gmail.com"><span>Email (pruthviraj1322chauhan@gmail.com)</span><span>↗</span></a>
+            <button class="contact-link" id="copyEmailContact" type="button" style="cursor:pointer; width:100%; font:inherit; text-align:left;"><span>Copy Email Address</span><span id="copyEmailStatus">Copy</span></button>
             <a class="contact-link" href="https://github.com/pruthviraj1322" target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a>
             <a class="contact-link" href="https://www.linkedin.com/in/pruthviraj-chauhan-275937330/" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a>
           </div>
@@ -993,18 +1913,55 @@
     </div>
   </footer>
 
+  <!-- Certificate Lightbox Modal -->
+  <div class="cert-modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate Preview">
+    <div class="cert-modal-box">
+      <div class="cert-modal-head">
+        <strong style="color:var(--cyan);">Star Certified Professional — Star Cloud Computing</strong>
+        <button class="kbd" id="certCloseBtn" type="button" style="cursor:pointer; padding:6px 10px;">ESC / Close</button>
+      </div>
+      <img src="/assets/certificates/star-cloud-computing.jpg" alt="Star Certified Professional - Star Cloud Computing Certificate" />
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
+    <div class="cmd-modal">
+      <div class="cmd-search-row">
+        <span style="color:var(--cyan); font-weight:800;">⌘</span>
+        <input type="text" id="cmdSearchInput" placeholder="Jump to section, run action, or switch mode..." autocomplete="off" />
+        <button class="kbd" id="cmdCloseBtn" type="button" style="cursor:pointer;">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
   <script>
+    const EMAIL_ADDRESS = 'pruthviraj1322chauhan@gmail.com';
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
 
-    menuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
 
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && e.target !== menuBtn) {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Scroll reveal + active navbar link highlight
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1012,11 +1969,460 @@
         }
       });
     }, { threshold: 0.12 });
-
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+    const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 140;
+      let currentId = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollY) currentId = sec.id;
+      }
+      navAnchors.forEach(a => {
+        a.classList.toggle('active-link', a.getAttribute('href') === '#' + currentId);
+      });
+    }, { passive: true });
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Copy Email & Save/Print CV
+    function copyEmail(feedbackEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_ADDRESS).then(() => {
+          if (feedbackEl) {
+            const orig = feedbackEl.textContent;
+            feedbackEl.textContent = 'Copied!';
+            setTimeout(() => { feedbackEl.textContent = orig; }, 1800);
+          }
+        });
+      }
+    }
+    document.getElementById('copyEmailHero').addEventListener('click', function () { copyEmail(this); });
+    document.getElementById('copyEmailContact').addEventListener('click', function () {
+      copyEmail(document.getElementById('copyEmailStatus'));
+    });
+    document.getElementById('printResumeBtn').addEventListener('click', () => window.print());
+
+    // HUD Mode Switcher
+    const hudConfigs = {
+      trainer: {
+        tag: 'TRAINER MODE',
+        stats: [
+          { val: 'IT', label: 'Teaching' },
+          { val: 'A+ / N+', label: 'Hardware' },
+          { val: 'CCNA', label: 'Labs' }
+        ],
+        focus: 'Labs & Real-Life Analogies'
+      },
+      cloud: {
+        tag: 'CLOUD OPS',
+        stats: [
+          { val: 'EC2', label: 'Compute' },
+          { val: 'S3', label: 'Storage' },
+          { val: 'IAM/VPC', label: 'Security' }
+        ],
+        focus: 'AWS Architecture & Linux'
+      },
+      security: {
+        tag: 'NETSEC OPS',
+        stats: [
+          { val: 'ACL', label: 'Filtering' },
+          { val: 'VLAN', label: 'Isolation' },
+          { val: 'CIA', label: 'Defense' }
+        ],
+        focus: 'Hardening & Threat Awareness'
+      }
+    };
+
+    function setHudMode(mode) {
+      const cfg = hudConfigs[mode];
+      if (!cfg) return;
+      document.getElementById('hudStatusTag').textContent = cfg.tag;
+      document.getElementById('hudStats').innerHTML = cfg.stats.map(s =>
+        `<div class="mini-stat"><strong>${s.val}</strong><span>${s.label}</span></div>`
+      ).join('');
+      document.getElementById('hudTelemetry').innerHTML =
+        `<span>FOCUS: <strong>${cfg.focus}</strong></span><span>STATUS: <strong>ACTIVE</strong></span>`;
+      document.querySelectorAll('.hud-mode-btn').forEach(btn => {
+        const active = btn.dataset.hudMode === mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    document.querySelectorAll('.hud-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => setHudMode(btn.dataset.hudMode));
+    });
+
+    // Interactive Network & Cloud Topology Inspector
+    const topoData = {
+      pc: {
+        layer: 'LAYER 1-2 • ENDPOINT',
+        title: 'Client PC (Workstation)',
+        desc: 'Students learn how a workstation requests an IP via DHCP, resolves MAC addresses via ARP, and initiates encrypted sessions.',
+        specs: ['Protocols: DHCP, ARP, DNS, ICMP', 'Practical: ipconfig /all, ping, tracert', 'Course: CompTIA A+ & N+']
+      },
+      switch: {
+        layer: 'LAYER 2 • ACCESS SWITCHING',
+        title: 'L2 Managed Switch (VLANs)',
+        desc: 'Segments classroom/office traffic into isolated broadcast domains using VLAN 10/20 and 802.1Q trunking.',
+        specs: ['Protocols: 802.1Q, STP, MAC Table', 'Practical: switchport mode access / trunk', 'Course: CCNA Switching Labs']
+      },
+      router: {
+        layer: 'LAYER 3 • CORE ROUTING',
+        title: 'Core Router (Inter-VLAN & WAN)',
+        desc: 'Routes packets between subnets and toward the internet using static routes, RIP, EIGRP, and NAT.',
+        specs: ['Protocols: Static Route, RIP, EIGRP, NAT', 'Practical: router-on-a-stick, ip route', 'Course: CCNA Routing Labs']
+      },
+      firewall: {
+        layer: 'SECURITY • PERIMETER DEFENSE',
+        title: 'Firewall & Cloud Security Group',
+        desc: 'Enforces least-privilege traffic rules with ACLs, stateful inspection, and AWS Security Group port policies.',
+        specs: ['Controls: Inbound/Outbound ACLs, SSH/HTTPS', 'Practical: Port 22/80/443 hardening', 'Course: Cyber Security & AWS IAM/VPC']
+      },
+      ec2: {
+        layer: 'AWS CLOUD • COMPUTE',
+        title: 'Amazon EC2 (Linux Server)',
+        desc: 'Virtual cloud compute instance accessed via SSH key pairs, running web services and Linux administration tasks.',
+        specs: ['Stack: Amazon Linux / Ubuntu, SSH Key Pair', 'Practical: Security Groups, Apache/Nginx setup', 'Course: AWS Cloud Practicals']
+      },
+      s3: {
+        layer: 'AWS CLOUD • OBJECT STORAGE',
+        title: 'Amazon S3 (Static Hosting)',
+        desc: 'Durable object storage configured for static website hosting, bucket policies, and public read access.',
+        specs: ['Features: Bucket Policy, Static Web Endpoint', 'Practical: index.html deployment & permissions', 'Course: AWS Cloud Practicals']
+      }
+    };
+
+    function selectTopoNode(key) {
+      const info = topoData[key];
+      if (!info) return;
+      document.querySelectorAll('.topo-node').forEach(n => n.classList.toggle('active', n.dataset.node === key));
+      document.getElementById('topoLayerTag').textContent = info.layer;
+      document.getElementById('topoTitle').textContent = info.title;
+      document.getElementById('topoDesc').textContent = info.desc;
+      document.getElementById('topoSpecs').innerHTML = info.specs.map(item => {
+        const [k, ...rest] = item.split(':');
+        return `<li><strong>${k}:</strong>${rest.join(':')}</li>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.topo-node').forEach(node => {
+      node.addEventListener('click', () => selectTopoNode(node.dataset.node));
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectTopoNode(node.dataset.node);
+        }
+      });
+    });
+
+    // Real IPv4 CIDR Subnet Calculator (shared by Lab Tools & Terminal)
+    function calculateIPv4Subnet(cidrStr) {
+      const match = String(cidrStr).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+      if (!match) return { error: 'Use valid IPv4/CIDR format, e.g. 192.168.10.25/26' };
+      const octets = [Number(match[1]), Number(match[2]), Number(match[3]), Number(match[4])];
+      const prefix = Number(match[5]);
+      if (octets.some(o => o < 0 || o > 255) || prefix < 0 || prefix > 32) {
+        return { error: 'Octets must be 0-255 and prefix must be /0 to /32.' };
+      }
+      const ipInt = ((octets[0] << 24) | (octets[1] << 16) | (octets[2] << 8) | octets[3]) >>> 0;
+      const maskInt = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+      const wildcardInt = (~maskInt) >>> 0;
+      const netInt = (ipInt & maskInt) >>> 0;
+      const bcastInt = (netInt | wildcardInt) >>> 0;
+      const toIp = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+      const totalAddresses = Math.pow(2, 32 - prefix);
+      const usableHosts = prefix >= 31 ? (prefix === 32 ? 1 : 2) : totalAddresses - 2;
+      const firstHost = prefix >= 31 ? toIp(netInt) : toIp((netInt + 1) >>> 0);
+      const lastHost = prefix >= 31 ? toIp(bcastInt) : toIp((bcastInt - 1) >>> 0);
+      return {
+        network: `${toIp(netInt)}/${prefix}`,
+        broadcast: toIp(bcastInt),
+        mask: toIp(maskInt),
+        wildcard: toIp(wildcardInt),
+        range: `${firstHost} - ${lastHost}`,
+        hosts: usableHosts.toLocaleString()
+      };
+    }
+
+    function runSubnetUI() {
+      const input = document.getElementById('subnetInput').value;
+      const res = calculateIPv4Subnet(input);
+      const errEl = document.getElementById('subnetError');
+      if (res.error) {
+        errEl.textContent = res.error;
+        errEl.style.display = 'block';
+        return;
+      }
+      errEl.style.display = 'none';
+      document.getElementById('resNetwork').textContent = res.network;
+      document.getElementById('resBroadcast').textContent = res.broadcast;
+      document.getElementById('resMask').textContent = res.mask;
+      document.getElementById('resWildcard').textContent = res.wildcard;
+      document.getElementById('resRange').textContent = res.range;
+      document.getElementById('resHosts').textContent = res.hosts;
+    }
+
+    document.getElementById('calcSubnetBtn').addEventListener('click', runSubnetUI);
+    document.getElementById('subnetInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); runSubnetUI(); }
+    });
+    runSubnetUI();
+
+    // How a Packet Travels Hop Inspector
+    const hopData = [
+      {
+        title: 'Hop 1: Client PC (DNS & ARP Lookup)',
+        desc: 'PC resolves the domain via DNS and uses ARP to find the default gateway\'s MAC address.',
+        headers: 'Src IP: 192.168.10.25 | Dst IP: 54.162.10.8<br>Src MAC: AA:BB:CC:11:22:01 | Dst MAC: 00:1A:2B:3C:4D:FE | TTL: 64'
+      },
+      {
+        title: 'Hop 2: L2 Switch (VLAN Forwarding)',
+        desc: 'Switch reads the destination MAC from its CAM table and forwards the frame within VLAN 10 toward the trunk port.',
+        headers: '802.1Q Tag: VLAN 10 | Action: Forward via Trunk Gi0/1<br>Src MAC: AA:BB:CC:11:22:01 | Dst MAC: 00:1A:2B:3C:4D:FE | TTL: 64'
+      },
+      {
+        title: 'Hop 3: Core Router (Routing & NAT)',
+        desc: 'Router strips L2 header, decrements TTL, translates private IP via NAT, and routes toward the WAN gateway.',
+        headers: 'Src IP (NAT): 203.0.113.45 | Dst IP: 54.162.10.8<br>Routing Table Match: 0.0.0.0/0 via WAN | TTL: 63'
+      },
+      {
+        title: 'Hop 4: Firewall & AWS Security Group',
+        desc: 'Stateful firewall & AWS Security Group verify TCP port 443 (HTTPS) is allowed inbound from the client.',
+        headers: 'Protocol: TCP (443 HTTPS) | State: NEW -> ESTABLISHED<br>Security Group Rule: Allow 443 from 0.0.0.0/0 | TTL: 54'
+      },
+      {
+        title: 'Hop 5: AWS EC2 Server (TLS + HTTP Response)',
+        desc: 'EC2 instance completes the 3-way TCP handshake & TLS negotiation, then serves the web response.',
+        headers: 'Host: EC2 (Amazon Linux) | TCP Handshake: SYN -> SYN-ACK -> ACK<br>HTTP/1.1 200 OK | Latency: ~24ms'
+      }
+    ];
+
+    document.querySelectorAll('.packet-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.hop);
+        const hop = hopData[idx];
+        if (!hop) return;
+        document.querySelectorAll('.packet-step-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('hopTitle').textContent = hop.title;
+        document.getElementById('hopDesc').textContent = hop.desc;
+        document.getElementById('hopHeaders').innerHTML = hop.headers;
+      });
+    });
+
+    // Real Interactive Live Terminal
+    const termOutput = document.getElementById('terminalOutput');
+    const termInput = document.getElementById('terminalInput');
+    const cmdHistory = [];
+    let historyIdx = -1;
+
+    function appendTermLine(html, cls = '') {
+      const div = document.createElement('div');
+      div.className = 'term-line ' + cls;
+      div.innerHTML = html;
+      termOutput.appendChild(div);
+      termOutput.scrollTop = termOutput.scrollHeight;
+    }
+
+    function runTerminalCommand(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      cmdHistory.unshift(cmd);
+      historyIdx = -1;
+      appendTermLine(`<span class="term-prompt">pruthviraj@lab:~$</span> ${cmd.replace(/</g, '&lt;')}`);
+
+      const parts = cmd.split(/\s+/);
+      const base = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
+
+      if (base === 'clear') {
+        termOutput.innerHTML = '';
+        return;
+      }
+      if (base === 'help') {
+        appendTermLine(
+`<span class="term-accent">Available commands:</span>
+  whoami                 Show profile summary
+  skills                 List core IT, Network &amp; Cloud skills
+  labs                   List practical lab projects
+  certs                  Show certification &amp; course tracks
+  subnet &lt;ip/cidr&gt;       Real IPv4 subnet calculation (e.g. subnet 192.168.1.50/26)
+  ping &lt;target&gt;          Simulate ICMP check to aws / gateway
+  contact                Show email, GitHub &amp; LinkedIn
+  clear                  Clear terminal screen`
+        );
+        return;
+      }
+      if (base === 'whoami') {
+        appendTermLine(`Chauhan Pruthviraj — IT Teacher | Network &amp; Cloud Engineer Trainer\nLocation: India | Focus: Hardware, CCNA, AWS Cloud, Cyber Security, Packet Tracer`);
+        return;
+      }
+      if (base === 'skills') {
+        appendTermLine(`<span class="term-accent">[Hardware]</span> PC Assembly, Troubleshooting, CompTIA A+\n<span class="term-accent">[Network]</span>  CompTIA N+, CCNA, VLAN, DHCP, RIP/EIGRP, Packet Tracer\n<span class="term-accent">[Cloud]</span>    AWS Cloud, AWS DevOps, EC2, S3, IAM, VPC, Linux Basics\n<span class="term-accent">[Security]</span> Cyber Security Basics, Phishing Defense, CIA Triad`);
+        return;
+      }
+      if (base === 'labs') {
+        appendTermLine(`1. AWS EC2 Server Setup (Linux, Key Pairs, Security Groups)\n2. AWS S3 Static Website Hosting (Bucket Policy, Public Access)\n3. VLAN &amp; DHCP Packet Tracer Lab (L2 Switching)\n4. Static &amp; Dynamic Routing Lab (Static, RIP, EIGRP)\n5. Cyber Security Awareness Class\n6. Computer Hardware Practical Lab`);
+        return;
+      }
+      if (base === 'certs') {
+        appendTermLine(`Tracks: CCC • SCSU • CompTIA A+ • CompTIA N+ • CCNA • AWS Cloud • Hardware &amp; Networking • Linux Basics`);
+        return;
+      }
+      if (base === 'subnet') {
+        if (!arg) {
+          appendTermLine('Usage: subnet 192.168.10.25/26', 'term-err');
+          return;
+        }
+        const r = calculateIPv4Subnet(arg);
+        if (r.error) {
+          appendTermLine(r.error, 'term-err');
+        } else {
+          appendTermLine(`Network:   <span class="term-accent">${r.network}</span>\nBroadcast: ${r.broadcast}\nMask:      ${r.mask} (Wildcard: ${r.wildcard})\nRange:     ${r.range} (${r.hosts} usable hosts)`);
+        }
+        return;
+      }
+      if (base === 'ping') {
+        const host = arg || 'aws.amazon.com';
+        appendTermLine(`PING ${host}: 56 data bytes\n64 bytes from ${host}: icmp_seq=1 ttl=54 time=22.4 ms\n64 bytes from ${host}: icmp_seq=2 ttl=54 time=23.1 ms\n64 bytes from ${host}: icmp_seq=3 ttl=54 time=21.9 ms\n--- ${host} ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss`, 'term-muted');
+        return;
+      }
+      if (base === 'contact') {
+        appendTermLine(`Email:    ${EMAIL_ADDRESS}\nGitHub:   https://github.com/pruthviraj1322\nLinkedIn: https://www.linkedin.com/in/pruthviraj-chauhan-275937330/`);
+        return;
+      }
+      appendTermLine(`Command not found: ${base}. Type 'help' to see available commands.`, 'term-err');
+    }
+
+    appendTermLine(`<span class="term-accent">JARVIS Lab Shell v2.0 initialized.</span> Type <span class="term-prompt">help</span> or click a command chip above.`);
+
+    document.getElementById('terminalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = termInput.value;
+      termInput.value = '';
+      runTerminalCommand(val);
+    });
+
+    termInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' && cmdHistory.length) {
+        e.preventDefault();
+        historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+        termInput.value = cmdHistory[historyIdx];
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        historyIdx = Math.max(historyIdx - 1, -1);
+        termInput.value = historyIdx === -1 ? '' : cmdHistory[historyIdx];
+      }
+    });
+
+    document.querySelectorAll('.term-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        runTerminalCommand(chip.dataset.cmd);
+        termInput.focus();
+      });
+    });
+
+    // Command Palette (Ctrl + K)
+    const cmdOverlay = document.getElementById('cmdOverlay');
+    const cmdSearchInput = document.getElementById('cmdSearchInput');
+    const cmdList = document.getElementById('cmdList');
+    let cmdSelected = 0;
+
+    const paletteActions = [
+      { label: 'Jump to Topology Map', hint: '#topology', run: () => document.querySelector('#topology').scrollIntoView() },
+      { label: 'Jump to Live Terminal', hint: '#terminal', run: () => { document.querySelector('#terminal').scrollIntoView(); setTimeout(() => termInput.focus(), 300); } },
+      { label: 'Jump to Subnet & Packet Lab Tools', hint: '#lab-tools', run: () => document.querySelector('#lab-tools').scrollIntoView() },
+      { label: 'Jump to Projects', hint: '#projects', run: () => document.querySelector('#projects').scrollIntoView() },
+      { label: 'Jump to Certificates', hint: '#certificates', run: () => document.querySelector('#certificates').scrollIntoView() },
+      { label: 'Jump to Skills', hint: '#skills', run: () => document.querySelector('#skills').scrollIntoView() },
+      { label: 'Jump to Contact', hint: '#contact', run: () => document.querySelector('#contact').scrollIntoView() },
+      { label: 'Switch HUD: Trainer Mode', hint: 'HUD', run: () => setHudMode('trainer') },
+      { label: 'Switch HUD: Cloud Ops Mode', hint: 'HUD', run: () => setHudMode('cloud') },
+      { label: 'Switch HUD: NetSec Mode', hint: 'HUD', run: () => setHudMode('security') },
+      { label: 'Copy Email Address', hint: EMAIL_ADDRESS, run: () => copyEmail(document.getElementById('copyEmailHero')) },
+      { label: 'Save / Print CV', hint: 'Print', run: () => window.print() },
+      { label: 'Open GitHub Profile', hint: 'External', run: () => window.open('https://github.com/pruthviraj1322', '_blank', 'noreferrer') },
+      { label: 'Open LinkedIn Profile', hint: 'External', run: () => window.open('https://www.linkedin.com/in/pruthviraj-chauhan-275937330/', '_blank', 'noreferrer') }
+    ];
+
+    function renderPalette() {
+      const q = cmdSearchInput.value.trim().toLowerCase();
+      const filtered = paletteActions.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
+      cmdSelected = Math.min(cmdSelected, Math.max(0, filtered.length - 1));
+      cmdList.innerHTML = filtered.length
+        ? filtered.map((a, i) => `<button class="cmd-item ${i === cmdSelected ? 'selected' : ''}" type="button" data-idx="${i}"><span>${a.label}</span><small>${a.hint}</small></button>`).join('')
+        : `<div style="padding:14px; color:var(--muted); font-size:13px;">No matching commands.</div>`;
+      cmdList.querySelectorAll('.cmd-item').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          filtered[i].run();
+          closePalette();
+        });
+      });
+      return filtered;
+    }
+
+    function openPalette() {
+      cmdOverlay.classList.add('open');
+      cmdSearchInput.value = '';
+      cmdSelected = 0;
+      renderPalette();
+      setTimeout(() => cmdSearchInput.focus(), 20);
+    }
+
+    function closePalette() {
+      cmdOverlay.classList.remove('open');
+    }
+
+    document.getElementById('cmdOpenBtn').addEventListener('click', openPalette);
+    document.getElementById('cmdCloseBtn').addEventListener('click', closePalette);
+    cmdOverlay.addEventListener('click', (e) => { if (e.target === cmdOverlay) closePalette(); });
+    cmdSearchInput.addEventListener('input', () => { cmdSelected = 0; renderPalette(); });
+    cmdSearchInput.addEventListener('keydown', (e) => {
+      const filtered = paletteActions.filter(a => {
+        const q = cmdSearchInput.value.trim().toLowerCase();
+        return a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q);
+      });
+      if (e.key === 'ArrowDown' && filtered.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected + 1) % filtered.length;
+        renderPalette();
+      } else if (e.key === 'ArrowUp' && filtered.length) {
+        e.preventDefault();
+        cmdSelected = (cmdSelected - 1 + filtered.length) % filtered.length;
+        renderPalette();
+      } else if (e.key === 'Enter' && filtered[cmdSelected]) {
+        e.preventDefault();
+        filtered[cmdSelected].run();
+        closePalette();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        cmdOverlay.classList.contains('open') ? closePalette() : openPalette();
+      } else if (e.key === 'Escape' && cmdOverlay.classList.contains('open')) {
+        closePalette();
+      } else if (e.key === 'Escape' && document.getElementById('certModal').classList.contains('open')) {
+        document.getElementById('certModal').classList.remove('open');
+      }
+    });
+
+    // Certificate Lightbox Modal
+    const certModal = document.getElementById('certModal');
+    const openCertModal = () => certModal.classList.add('open');
+    const closeCertModal = () => certModal.classList.remove('open');
+    document.getElementById('viewCertBtn').addEventListener('click', openCertModal);
+    document.getElementById('certThumbBtn').addEventListener('click', openCertModal);
+    document.getElementById('certThumbBtn').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCertModal(); }
+    });
+    document.getElementById('certCloseBtn').addEventListener('click', closeCertModal);
+    certModal.addEventListener('click', (e) => { if (e.target === certModal) closeCertModal(); });
+
+    // Contact form mailto
     document.getElementById('contactForm').addEventListener('submit', function (event) {
       event.preventDefault();
       const name = encodeURIComponent(document.getElementById('name').value.trim());
@@ -1025,12 +2431,13 @@
       const message = encodeURIComponent(document.getElementById('message').value.trim());
 
       const body = `Name: ${name}%0AEmail: ${email}%0A%0AMessage:%0A${message}`;
-      const mailto = `mailto:pruthviraj1322chauhan@gmail.com?subject=${subject}&body=${body}`;
+      const mailto = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
       const toast = document.getElementById('toast');
       toast.style.display = 'block';
       setTimeout(() => {
         window.location.href = mailto;
         this.reset();
+        setTimeout(() => { toast.style.display = 'none'; }, 3500);
       }, 650);
     });
   </script>
