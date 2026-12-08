@@ -1435,6 +1435,49 @@
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
       flex-shrink: 0;
     }
+
+    /* Single-View SPA Tab Switching */
+    .nav-links {
+      gap: 15px;
+      font-size: 13.5px;
+    }
+
+    header.hero,
+    main > section {
+      display: none;
+    }
+
+    header.hero.view-active {
+      display: grid;
+      animation: viewFadeIn 0.28s ease;
+    }
+
+    main > section.view-active {
+      display: block;
+      min-height: calc(100vh - 150px);
+      animation: viewFadeIn 0.28s ease;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        gap: 10px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media print {
+      header.hero.view-active,
+      header.hero,
+      main > section {
+        display: block !important;
+        min-height: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1453,6 +1496,8 @@
         <a href="#lab-tools">Lab Tools</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -1961,28 +2006,48 @@
       }
     });
 
-    // Scroll reveal + active navbar link highlight
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
+    // Single-View SPA Navigation
+    const allViews = [document.getElementById('home'), ...Array.from(document.querySelectorAll('main > section'))].filter(Boolean);
+    const validViewIds = new Set(allViews.map(v => v.id));
+    const navAnchors = Array.from(navLinks.querySelectorAll('a'));
+
+    function showView(viewId, updateHash = true) {
+      const targetId = validViewIds.has(viewId) ? viewId : 'home';
+      allViews.forEach(view => {
+        const isMatch = view.id === targetId;
+        view.classList.toggle('view-active', isMatch);
+        if (isMatch) {
+          view.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    const navAnchors = Array.from(navLinks.querySelectorAll('a'));
-    const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-    window.addEventListener('scroll', () => {
-      const scrollY = window.scrollY + 140;
-      let currentId = 'home';
-      for (const sec of sections) {
-        if (sec.offsetTop <= scrollY) currentId = sec.id;
-      }
       navAnchors.forEach(a => {
-        a.classList.toggle('active-link', a.getAttribute('href') === '#' + currentId);
+        a.classList.toggle('active-link', a.getAttribute('href') === '#' + targetId);
       });
-    }, { passive: true });
+      if (updateHash && window.location.hash !== '#' + targetId) {
+        history.pushState(null, '', '#' + targetId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (targetId === 'terminal') {
+        setTimeout(() => document.getElementById('terminalInput')?.focus(), 180);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const targetId = anchor.getAttribute('href').slice(1);
+      if (validViewIds.has(targetId)) {
+        e.preventDefault();
+        showView(targetId);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const id = window.location.hash.replace('#', '') || 'home';
+      showView(id, false);
+    });
+
+    showView(window.location.hash.replace('#', '') || 'home', false);
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -2331,13 +2396,16 @@
     let cmdSelected = 0;
 
     const paletteActions = [
-      { label: 'Jump to Topology Map', hint: '#topology', run: () => document.querySelector('#topology').scrollIntoView() },
-      { label: 'Jump to Live Terminal', hint: '#terminal', run: () => { document.querySelector('#terminal').scrollIntoView(); setTimeout(() => termInput.focus(), 300); } },
-      { label: 'Jump to Subnet & Packet Lab Tools', hint: '#lab-tools', run: () => document.querySelector('#lab-tools').scrollIntoView() },
-      { label: 'Jump to Projects', hint: '#projects', run: () => document.querySelector('#projects').scrollIntoView() },
-      { label: 'Jump to Certificates', hint: '#certificates', run: () => document.querySelector('#certificates').scrollIntoView() },
-      { label: 'Jump to Skills', hint: '#skills', run: () => document.querySelector('#skills').scrollIntoView() },
-      { label: 'Jump to Contact', hint: '#contact', run: () => document.querySelector('#contact').scrollIntoView() },
+      { label: 'View: Home', hint: '#home', run: () => showView('home') },
+      { label: 'View: About Me', hint: '#about', run: () => showView('about') },
+      { label: 'View: Topology Map', hint: '#topology', run: () => showView('topology') },
+      { label: 'View: Live Terminal', hint: '#terminal', run: () => showView('terminal') },
+      { label: 'View: Subnet & Packet Lab Tools', hint: '#lab-tools', run: () => showView('lab-tools') },
+      { label: 'View: Skills', hint: '#skills', run: () => showView('skills') },
+      { label: 'View: Projects', hint: '#projects', run: () => showView('projects') },
+      { label: 'View: Experience', hint: '#experience', run: () => showView('experience') },
+      { label: 'View: Certificates', hint: '#certificates', run: () => showView('certificates') },
+      { label: 'View: Contact', hint: '#contact', run: () => showView('contact') },
       { label: 'Switch HUD: Trainer Mode', hint: 'HUD', run: () => setHudMode('trainer') },
       { label: 'Switch HUD: Cloud Ops Mode', hint: 'HUD', run: () => setHudMode('cloud') },
       { label: 'Switch HUD: NetSec Mode', hint: 'HUD', run: () => setHudMode('security') },
