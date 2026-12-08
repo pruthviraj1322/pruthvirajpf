@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
-  "installCommand": null,
+  "buildCommand": "echo Static site ready",
+  "installCommand": "echo Skip install",
   "outputDirectory": "."
 }
