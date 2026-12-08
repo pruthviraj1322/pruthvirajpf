@@ -3,5 +3,8 @@
   "framework": null,
   "buildCommand": "echo Static site ready",
   "installCommand": "echo Skip install",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "git": {
+    "deploymentEnabled": false
+  }
 }
